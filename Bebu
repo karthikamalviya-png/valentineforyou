@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 😈💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      max-width: 360px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff2f6d;
+    }
+
+    p {
+      font-size: 16px;
+    }
+
+    button {
+      background: #ff2f6d;
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      font-size: 18px;
+      border-radius: 40px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255,47,109,0.6);
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translateY(-110vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>Hey you 😏💘</h1>
+    <p>
+      I’ve been thinking about you…<br>
+      a little too much 👀🔥<br><br>
+      Will you be <b>my Valentine</b>?
+    </p>
+    <button onclick="sayYes()">YES 😍</button>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("music").play();
+
+      document.getElementById("card").innerHTML = `
+        <h1>MMMM YES 😈💖</h1>
+        <p>
+          That was the only correct answer 😌🔥<br><br>
+          Expect:
+          <br>💋 way too many kisses
+          <br>🤍 endless cuddles
+          <br>🔥 crazy chemistry
+          <br><br>
+          This Valentine is officially ours 💞
+        </p>
+      `;
+    }
+
+    // Floating hearts generator
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }, 300);
+  </script>
+
+</body>
+</html>
